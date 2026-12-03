@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="description" content="关系诊断：你在亲密关系里的默认设置。6 个维度、30 道题，看看你在关系里的自动反应。">
+<title>关系诊断 · 你在亲密关系里的默认设置</title>
+<link rel="stylesheet" href="styles.css?v=20261203a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%232F5D50'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23FAF8F4' font-family='sans-serif'%3E%E5%85%B3%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ 1. 密码验证 ============ -->
+  <section class="screen is-active" id="screen-gate">
+    <div class="gate">
+      <div class="gate-mark" aria-hidden="true">关</div>
+      <p class="kicker" id="gate-kicker">RELATION DIAGNOSIS · 关系诊断</p>
+      <h1 class="gate-title" id="gate-title">你在亲密关系里的<br>默认设置</h1>
+      <p class="gate-sub" id="gate-sub">6 个维度 · 30 道题 · 约 5 分钟<br>这是一份需要访问密码的私密测评</p>
+
+      <form class="gate-form" id="gate-form" autocomplete="off">
+        <label class="field-label" for="pw">访问密码</label>
+        <div class="field">
+          <input id="pw" name="pw" type="text" inputmode="text" autocapitalize="characters"
+                 spellcheck="false" placeholder="请输入 16 位访问密码" maxlength="32" aria-describedby="gate-err">
+          <button type="submit" class="btn btn-primary btn-inline" id="gate-submit">进入</button>
+        </div>
+        <p class="gate-err" id="gate-err" role="alert"></p>
+      </form>
+
+      <p class="gate-note">每个密码限 3 次使用，用尽后需联系客服获取新密码。<br>密码为 16 位字母数字组合（形如 <code>r9Sx-6c96-SgNP-VbGP</code>），连字符可省略。</p>
+
+      <div class="gate-foot">
+        <span>自评工具 · 不做临床诊断</span>
+        <span class="dot">·</span>
+        <span>结果仅供自我观察</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. 说明页 ============ -->
+  <section class="screen" id="screen-intro">
+    <header class="intro-head">
+      <p class="kicker">RELATION DIAGNOSIS</p>
+      <h1 class="intro-title">关系诊断</h1>
+      <p class="intro-lede">同样是吵架，有人当天就把话说开，有人冷战三天；同样是等消息，有人该干嘛干嘛，有人一夜没睡。<br><br>这份测评不解梦，也不给你贴性格标签——它只看一件事：<strong>在关系里，你的自动反应是什么。</strong></p>
+    </header>
+
+    <div class="meta-grid">
+      <div class="meta-cell"><span class="meta-k">题目</span><span class="meta-v">30</span></div>
+      <div class="meta-cell"><span class="meta-k">维度</span><span class="meta-v">6</span></div>
+      <div class="meta-cell"><span class="meta-k">用时</span><span class="meta-v">4–6<small>分钟</small></span></div>
+    </div>
+
+    <div class="block">
+      <h2 class="block-title">先选一个对象</h2>
+      <p class="block-desc">同一套题，指向不同的人，你的答案往往不一样。选一个你最近想得最多的。</p>
+      <div class="target-grid" id="target-grid" role="radiogroup" aria-label="选择关系对象">
+        <button type="button" class="target" data-target="partner" role="radio" aria-checked="true">
+          <span class="t-name">伴侣</span><span class="t-desc">恋人 / 配偶</span>
+        </button>
+        <button type="button" class="target" data-target="parent" role="radio" aria-checked="false">
+          <span class="t-name">父母</span><span class="t-desc">原生家庭</span>
+        </button>
+        <button type="button" class="target" data-target="friend" role="radio" aria-checked="false">
+          <span class="t-name">挚友</span><span class="t-desc">最亲近的朋友</span>
+        </button>
+        <button type="button" class="target" data-target="work" role="radio" aria-checked="false">
+          <span class="t-name">同事</span><span class="t-desc">职场关系</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="block-title">作答方式</h2>
+      <ul class="rules">
+        <li>没有对错，也没有“应该怎样”。选第一个冒出来的那个。</li>
+        <li>凭最近半年的真实情况作答，不要按“理想的自己”作答。</li>
+        <li>可以随时返回上一题修改，提交前都能改。</li>
+      </ul>
+    </div>
+
+    <div class="intro-actions">
+      <button class="btn btn-primary btn-lg btn-block" id="start-btn">开始测评</button>
+      <button class="link-btn" id="restart-link" hidden>清空答案，重新开始</button>
+      <p class="intro-fine" id="session-hint"></p>
+    </div>
+
+    <footer class="disclaimer">
+      本测评基于自评，结果反映的是你此刻的关系模式倾向，会随处境变化。<br>
+      不构成心理诊断或医疗建议，也不替代专业心理咨询。
+    </footer>
+  </section>
+
+  <!-- ============ 3. 答题 ============ -->
+  <section class="screen" id="screen-quiz">
+    <header class="quiz-head">
+      <div class="quiz-top">
+        <button class="icon-btn" id="quit-btn" aria-label="退出答题">退出</button>
+        <div class="quiz-count"><span id="q-cur">01</span><span class="q-total">/ 30</span></div>
+        <button class="icon-btn" id="jump-btn" aria-label="答题卡">答题卡</button>
+      </div>
+      <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+    </header>
+
+    <div class="quiz-body" id="quiz-body">
+      <p class="q-index" id="q-index">第 1 题</p>
+      <h2 class="q-text" id="q-text">题目加载中…</h2>
+      <div class="options" id="options" role="radiogroup" aria-labelledby="q-text"></div>
+      <p class="q-hint" id="q-hint">选一个最接近的，会自动进入下一题</p>
+    </div>
+
+    <footer class="quiz-foot">
+      <button class="btn btn-ghost" id="prev-btn">上一题</button>
+      <button class="btn btn-primary" id="next-btn" hidden>看结果</button>
+    </footer>
+
+    <!-- 答题卡 -->
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <h3>答题卡</h3>
+          <button class="icon-btn" id="sheet-close">关闭</button>
+        </div>
+        <p class="sheet-tip">已答 <strong id="sheet-done">0</strong> / 30，点任意题号可跳转修改</p>
+        <div class="sheet-grid" id="sheet-grid"></div>
+        <div class="sheet-legend">
+          <span><i class="lg lg-done"></i>已答</span>
+          <span><i class="lg lg-now"></i>当前</span>
+          <span><i class="lg"></i>未答</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="sheet-submit">提交并查看结果</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 结果 ============ -->
+  <section class="screen" id="screen-result">
+    <div class="shared-banner" id="shared-banner" hidden>
+      好友分享的结果 · 结论属于分享者本人
+    </div>
+
+    <div id="result-root"></div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary btn-lg btn-block" id="save-btn">
+        <span>保存测评结果</span>
+      </button>
+      <p class="action-hint" id="save-hint">生成一张完整长图，可保存到相册或下载</p>
+
+      <div class="action-row">
+        <button class="btn btn-outline" id="copy-btn">复制结果链接</button>
+        <button class="btn btn-outline" id="retest-btn">再测一次</button>
+      </div>
+      <p class="invite-line">
+        <button type="button" class="link-btn" id="invite-btn">邀请朋友来做这个测评</button>
+        <span>对方打开后需输入访问密码才能开始</span>
+      </p>
+
+      <button class="review-btn" id="review-btn">
+        <span class="rb-left">
+          <strong>好评有礼</strong>
+          <em>给个五星，返 1 元</em>
+        </span>
+        <span class="rb-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <footer class="disclaimer">
+      本测评基于自评，不做临床诊断，不替代专业心理咨询。<br>
+      如果关系里的痛苦已经影响睡眠与日常，请优先寻求专业帮助。
+    </footer>
+  </section>
+
+</div>
+
+<!-- 长图预览 -->
+<div class="modal" id="modal-image" hidden>
+  <div class="modal-mask" data-close="modal-image"></div>
+  <div class="img-panel" role="dialog" aria-modal="true" aria-label="测评结果长图">
+    <div class="img-head">
+      <span id="img-title">结果长图已生成</span>
+      <button class="icon-btn" data-close="modal-image">关闭</button>
+    </div>
+    <div class="img-scroll" id="img-scroll">
+      <img id="result-img" alt="关系诊断结果长图">
+    </div>
+    <p class="img-tip" id="img-tip"></p>
+    <div class="img-actions">
+      <a class="btn btn-primary btn-block" id="img-download" download="关系诊断结果.png">保存到相册 / 下载图片</a>
+    </div>
+  </div>
+</div>
+
+<!-- 好评有礼 -->
+<div class="modal" id="modal-good" hidden>
+  <div class="modal-mask" data-close="modal-good"></div>
+  <div class="good-panel" role="dialog" aria-modal="true" aria-labelledby="good-title">
+    <div class="good-icon" aria-hidden="true">谢</div>
+    <h3 id="good-title">好评有礼</h3>
+    <p class="good-text">
+      如果你觉得这份报告说中了一点什么，欢迎在店铺给个五星好评。<br><br>
+      好评后<strong>请联系客服并发送好评截图</strong>，即可获得 <strong>1 元返现</strong>。
+    </p>
+    <p class="good-fine">截图需包含订单与评价内容，客服核对后会尽快处理。</p>
+    <button class="btn btn-primary btn-block" data-close="modal-good">我知道了</button>
+  </div>
+</div>
+
+<!-- 通用提示 -->
+<div class="modal" id="modal-note" hidden>
+  <div class="modal-mask" data-close="modal-note"></div>
+  <div class="note-panel" role="dialog" aria-modal="true" aria-labelledby="note-title">
+    <h3 id="note-title">提示</h3>
+    <p id="note-text"></p>
+    <div class="note-actions">
+      <button class="btn btn-ghost" data-close="modal-note" id="note-cancel">取消</button>
+      <button class="btn btn-primary" id="note-ok">好</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js?v=20261203a"></script>
+<script src="api.js?v=20261203a"></script>
+<script src="app.js?v=20261203a"></script>
+</body>
+</html>
