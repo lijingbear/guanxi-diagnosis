@@ -1,13 +1,11 @@
 /* ============================================================================
    Supabase 连接配置（此文件会随站点一起公开，anon key 本身即公开凭据）
    ----------------------------------------------------------------------------
-   - 从 Supabase 控制台 Project Settings → API 取得：
-       Project URL       -> supabaseUrl
-       anon public key   -> supabaseAnonKey
-   - 留空时前端会自动回落到本机 Node 服务（/api/auth），便于本地开发。
-   - 千万不要把 service_role key 写在这里。
+   项目：guanxi-diagnosis（Singapore / ap-southeast-1）
+   控制台：https://supabase.com/dashboard/project/lykcowjcjnnmgdxmmumy
+   - 千万不要把 service_role / sb_secret_ 开头的密钥写在这里。
    ========================================================================== */
 window.SITE_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://lykcowjcjnnmgdxmmumy.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx5a2Nvd2pjam5ubWdkeG1tdW15Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNDI0NjYsImV4cCI6MjExMTgxODQ2Nn0.Siq2gz3e30Gnf1PzJU9Oga1MDwInhUh-uYfefxkT-eU'
 };
